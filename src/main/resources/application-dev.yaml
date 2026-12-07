@@ -1,0 +1,28 @@
+# DEV profile - development
+spring:
+  output:
+    ansi:
+      enabled: ALWAYS
+
+  docker:
+    compose:
+      enabled: ${DOCKER_COMPOSE_ENABLED:true}
+
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432}
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:}
+
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD:}
+
+  jpa:
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        use_sql_comments: false
+        generate_statistics: false

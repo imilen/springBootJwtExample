@@ -1,0 +1,32 @@
+spring:
+  application:
+    name: springBootJwtExample
+
+  config:
+    import: optional:file:.env[.properties]
+
+  profiles:
+    default: dev
+
+  data:
+    redis:
+      database: 0
+      timeout: 2s
+
+  jpa:
+    hibernate:
+      ddl-auto: none
+    open-in-view: false
+
+  flyway:
+    enabled: true
+    fail-on-missing-locations: false
+    locations:
+      - classpath:db/migration
+    user: ${spring.datasource.username}
+    password: ${spring.datasource.password}
+    url: ${spring.datasource.url}
+
+logging:
+  pattern:
+    dateformat: HH:mm:ss:SSS
